@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>縣市景點介紹｜台灣城市探索</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .city-intro {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .attraction-card img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 9px 14px;
+            background: #26845b;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .map-link:hover {
+            background: #176443;
+        }
+
+        .no-image {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e5edf2;
+            color: #245b83;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="city-title">縣市景點介紹</h1>
+    <p>探索台灣各地自然風景與在地特色</p>
+</header>
+
+<main>
+    <h2 id="section-title">推薦景點</h2>
+    <p class="city-intro" id="city-description"></p>
+
+    <div class="attraction-list" id="attraction-list"></div>
+
+    <a href="index.html" class="back-button">返回台灣地圖</a>
+</main>
+
+<script>
+const cityAttractions = {
+
+    "台北市": [
+    {
+        name: "台北101",
+        description: "台北101是台灣最具代表性的地標建築之一，曾經是世界最高摩天大樓。建築結合現代科技與傳統文化意象，設有觀景台、購物中心及餐飲空間。遊客可以從高處欣賞台北市區景色，也是國際旅客認識台灣的重要景點。",
+        image: "images/taipei-101.webp"
+    },
+    {
+        name: "國立故宮博物院",
+        description: "國立故宮博物院收藏大量珍貴的歷史文物與藝術品，展示內容涵蓋書畫、陶瓷、玉器及古代生活用品。館內透過展覽介紹不同時代的文化與歷史，讓民眾了解傳統藝術的發展。這裡也是台灣重要的文化教育與觀光場所。",
+        image: "images/national-palace-museum.webp"
+    }
+],
+
+    "新北市": [
+        {
+            name: "九份老街",
+            description: "九份老街位於新北市瑞芳區，早期因金礦開採而繁榮，現在則以山城景觀、紅燈籠街道及傳統小吃聞名。遊客可以漫步在狹窄的石階巷弄，品嚐芋圓、草仔粿等特色美食，也能欣賞山海交會的景色。",
+            image: "images/jiufen.jpg"
+        },
+        {
+            name: "十分瀑布",
+            description: "十分瀑布位於新北市平溪區，是台灣著名的瀑布景點之一。瀑布水流沿著岩壁向下傾瀉，形成壯觀的自然景象，因此也有台灣尼加拉瀑布的稱號。周邊設有觀景平台與步道，適合旅客親近自然並欣賞瀑布風光。",
+            image: "images/shifen-waterfall.webp"
+        }
+    ],
+
+    "基隆市": [
+    {
+        name: "和平島地質公園",
+        description: "和平島地質公園位於基隆港北側，擁有豐富的海蝕地形與特殊岩石景觀。受到長期海浪侵蝕影響，形成蕈狀岩、海蝕平台等自然地貌。園區也結合海洋生態與環境教育，讓遊客在欣賞海景的同時認識地質特色。",
+        image: "images/heping-island.jpg"
+    },
+    {
+        name: "基隆廟口夜市",
+        description: "基隆廟口夜市是當地著名的美食觀光景點，聚集許多具有地方特色的小吃攤位。像是營養三明治、鼎邊趖及天婦羅等料理，都深受遊客喜愛。夜市周邊鄰近基隆重要信仰中心，結合傳統文化與飲食特色，展現基隆的城市魅力。",
+        image: "images/keelung-night-market.webp"
+    }
+],
+    "桃園市": [
+    {
+        name: "大溪老街",
+        description: "大溪老街保留許多具有歷史特色的街屋建築，建築立面融合巴洛克式裝飾與傳統商業文化。這裡除了有豆干、花生糖等在地美食，也有木藝與歷史文化展示。遊客可以透過街區漫遊，認識大溪早期商業發展及地方生活。",
+        image: "images/daxi-old-street.jpg"
+    },
+    {
+        name: "石門水庫",
+        description: "石門水庫是台灣北部重要的水利設施，主要提供民生用水、農業灌溉及防洪功能。水庫周邊擁有湖泊、山景與自然步道，吸引許多遊客前來休閒。除了觀光價值，也具有重要的水資源管理意義，與周邊居民生活密切相關。",
+        image: "images/shimen-reservoir.jpg"
+    }
+],
+    "新竹市": [
+    {
+        name: "新竹城隍廟",
+        description: "新竹城隍廟是當地重要的信仰與文化中心，具有悠久的歷史。廟宇周邊形成熱鬧的傳統商圈，聚集米粉、貢丸及各式在地小吃。遊客除了可以欣賞傳統建築與宗教文化，也能透過美食認識新竹的地方特色，是市區重要的觀光地點。",
+        image: "images/hsinchu-city-god-temple.webp"
+    },
+    {
+        name: "南寮漁港",
+        description: "南寮漁港是新竹市著名的海岸休閒景點，近年透過環境改善與設施規劃，成為民眾假日活動的熱門地點。周邊設有魚鱗天梯、海岸步道及自行車道，可以欣賞海洋景觀與夕陽。這裡也結合漁業文化，展現新竹的海岸特色。",
+        image: "images/nanliao-fishing-port.webp"
+    }
+],
+
+    "新竹縣": [
+    {
+        name: "內灣老街",
+        description: "內灣老街位於新竹縣橫山鄉，是具有客家文化特色的觀光街區。街道保留部分傳統建築，並有客家擂茶、野薑花粽及各式地方小吃。周邊也能欣賞山林與溪流景觀，遊客可以透過老街、美食及鐵道文化，體驗內灣的地方風情。",
+        image: "images/neiwan-old-street.webp"
+    },
+    {
+        name: "北埔老街",
+        description: "北埔老街是新竹縣重要的客家文化觀光景點，保留許多傳統建築與歷史遺跡。當地以擂茶、客家粄條及傳統糕點聞名，也能看到具有歷史價值的古蹟。透過街區導覽與美食體驗，遊客可以更加了解客家族群的生活方式與文化特色。",
+        image: "images/beipu-old-street.webp"
+    }
+],
+
+    "苗栗縣": [
+    {
+        name: "龍騰斷橋",
+        description: "龍騰斷橋位於苗栗縣三義鄉，是舊山線鐵道的重要歷史遺跡。橋梁主要以紅磚建造，因地震破壞而留下特殊的斷橋景觀，具有歷史與建築價值。遊客可以欣賞周邊自然環境，並了解台灣早期鐵道建設及地方交通發展的歷史。",
+        image: "images/longteng-broken-bridge.webp"
+    },
+    {
+        name: "勝興車站",
+        description: "勝興車站位於苗栗縣三義鄉，曾是台灣鐵路舊山線的重要車站，也以海拔較高的特色聞名。車站保留日式木造建築與早期鐵道設施，周邊發展出特色商店及觀光街區。遊客可以在此感受懷舊鐵道氛圍，認識苗栗的鐵道文化。",
+        image: "images/shengxing-station.webp"
+    }
+],
+
+    "台中市": [
+    {
+        name: "高美濕地",
+        description: "高美濕地位於台中市清水區，是台灣重要的濕地生態景點。這裡擁有豐富的潮間帶生物與特殊植物，也是候鳥停留的重要棲息環境。遊客可以沿著木棧道觀察自然生態，並欣賞著名的夕陽景色。濕地同時具有環境保育與生態教育價值。",
+        image: "images/gaomei-wetlands.webp"
+    },
+    {
+        name: "彩虹眷村",
+        description: "彩虹眷村位於台中市南屯區，原本是傳統眷村聚落，後來因牆面出現色彩繽紛的彩繪而受到關注。牆面作品包含人物、動物及各種圖案，呈現獨特的藝術風格。這裡也展現老舊社區透過藝術活化的成果，成為台中具代表性的觀光景點。",
+        image: "images/rainbow-village.webp"
+    }
+],
+
+  "彰化縣": [
+    {
+        name: "鹿港老街",
+        description: "鹿港老街是彰化縣重要的歷史文化景點，早期因港口貿易興盛而發展。街區保留紅磚巷弄、傳統街屋及許多歷史建築，也有蚵仔煎、麵茶等在地美食。遊客可以透過古蹟參觀與街道漫遊，了解鹿港過去的商業發展及傳統民俗文化。",
+        image: "images/lugang-old-street.webp"
+    },
+    {
+        name: "八卦山大佛風景區",
+        description: "八卦山大佛風景區是彰化市著名的觀光地標，以大型佛像及周邊寺廟建築聞名。園區具有宗教、文化與觀光價值，遊客可以參觀大佛、欣賞周邊景觀，也能從高處眺望彰化市區。這裡是認識彰化地方文化與宗教信仰的重要景點。",
+        image: "images/bagua-mountain-buddha.webp"
+    }
+],
+    "南投縣": [
+    {
+        name: "日月潭",
+        description: "日月潭位於南投縣魚池鄉，是台灣最具代表性的湖泊觀光景點之一。湖面周圍群山環繞，隨著季節與天氣變化呈現不同景色。遊客可以搭船、騎自行車或沿著湖畔步道欣賞風景，也能認識邵族文化及周邊聚落特色。",
+        image: "images/sun-moon-lake.webp"
+    },
+    {
+        name: "清境農場",
+        description: "清境農場位於南投縣仁愛鄉，擁有高山草原與遼闊山景，是中部知名的休閒觀光地區。園區內可以欣賞綿羊、草原及遠方山脈景色，也有步道與特色住宿設施。這裡結合自然環境與農場體驗，吸引許多遊客前來感受高山風光。",
+        image: "images/qingjing-farm.webp"
+    }
+],
+"雲林縣": [
+    {
+        name: "北港朝天宮",
+        description: "北港朝天宮位於雲林縣北港鎮，是台灣重要的媽祖信仰中心之一，擁有悠久的歷史與深厚的宗教文化。廟宇建築裝飾精美，每年吸引許多信徒前來參拜。周邊也有傳統商店與在地小吃，展現北港獨特的文化與觀光特色。",
+        image: "images/beigang-chaotian-temple.webp"
+    },
+    {
+        name: "劍湖山世界",
+        description: "劍湖山世界位於雲林縣古坑鄉，是台灣知名的主題樂園之一，園區設有多種遊樂設施、摩天輪及水上活動，適合親子與朋友一同遊玩。除了刺激的遊樂體驗，也有表演及節慶活動，是雲林重要的休閒觀光景點。",
+        image: "images/janfusun-world.webp"
+    }
+],
+    "嘉義市": [
+    {
+        name: "檜意森活村",
+        description: "檜意森活村位於嘉義市東區，是以日式檜木建築群打造的文化觀光園區。園區保留日治時期的宿舍建築，並結合文創商店、特色展覽與在地文化，讓遊客能感受懷舊的日式氛圍，也是嘉義市相當具代表性的觀光景點。",
+        image: "images/beitihistorical-village.webp"
+    },
+    {
+        name: "文化路夜市",
+        description: "文化路夜市位於嘉義市中心，是當地著名的美食與購物商圈。夜市聚集許多傳統小吃、特色飲料及在地美食，例如火雞肉飯、甜點與各式夜市料理。夜晚人潮熱鬧，是遊客體驗嘉義飲食文化與城市生活的熱門地點。",
+        image: "images/culture-road-night-market.webp"
+    }
+],
+
+    "嘉義縣": [
+    {
+        name: "阿里山國家森林遊樂區",
+        description: "阿里山國家森林遊樂區位於嘉義縣，是台灣著名的高山觀光景點，以森林景觀、日出、雲海及日式鐵道聞名。園區內有豐富的自然生態與森林步道，遊客可以搭乘阿里山森林鐵路，欣賞沿途山林風光，感受高山自然環境的魅力。",
+        image: "images/alisan-national-forest.webp"
+    },
+    {
+        name: "奮起湖老街",
+        description: "奮起湖老街位於嘉義縣竹崎鄉，是阿里山森林鐵路沿線的重要觀光景點。當地以傳統木造建築、鐵路文化及特色便當聞名，街道上聚集許多在地小吃與商店。遊客可以品嚐奮起湖便當，並感受山城懷舊的觀光氛圍。",
+        image: "images/fenqihu-old-street.webp"
+    }
+],
+    "台南市": [
+    {
+        name: "安平古堡",
+        description: "安平古堡位於台南市安平區，是台灣重要的歷史古蹟之一，具有豐富的荷蘭時期歷史背景。園區保留古城遺跡與歷史建築，遊客可以了解台灣早期的發展故事，也能欣賞周邊的安平老街與特色文化。",
+        image: "images/anping-fort.webp"
+    },
+    {
+        name: "奇美博物館",
+        description: "奇美博物館位於台南市仁德區，是台灣知名的綜合型博物館，館藏包含藝術品、樂器、兵器與自然史標本。博物館以典雅的西洋建築風格聞名，周圍設有寬廣的草地與水景，是結合藝術、文化與休閒的熱門景點。",
+        image: "images/chimei-museum.webp"
+    }
+],
+    "高雄市": [
+    {
+        name: "駁二藝術特區",
+        description: "駁二藝術特區位於高雄市鹽埕區，由舊倉庫改造而成，是結合藝術、文化與創意的熱門觀光景點。園區內有許多藝術裝置、展覽空間及文創商店，也經常舉辦市集與藝文活動，展現高雄獨特的城市文化與創意活力。",
+        image: "images/pier-2-art-center.webp"
+    },
+    {
+        name: "蓮池潭",
+        description: "蓮池潭位於高雄市左營區，是當地著名的觀光景點，以湖畔風景及特色宗教建築聞名。周邊有龍虎塔、春秋閣等地標，遊客可以欣賞湖光景色、參觀傳統建築，感受高雄豐富的歷史文化與自然風光。",
+        image: "images/lotus-pond.webp"
+    }
+],
+
+    "屏東縣": [
+    {
+        name: "墾丁國家公園",
+        description: "墾丁國家公園位於屏東縣恆春半島，是台灣著名的自然觀光景點，以美麗的海岸線、珊瑚礁地形及豐富的生態資源聞名。園區內有沙灘、森林步道與多樣的自然景觀，適合從事戶外活動及欣賞海洋風光。",
+        image: "images/kenting-national-park.webp"
+    },
+    {
+        name: "國立海洋生物博物館",
+        description: "國立海洋生物博物館位於屏東縣車城鄉，是台灣重要的海洋教育與展示場館。館內設有台灣水域、珊瑚王國及世界水域等展示區，可以觀賞各種海洋生物，認識海洋生態與保育知識，適合親子及遊客參觀。",
+        image: "images/national-museum-of-marine-biology.webp"
+    }
+],
+    "宜蘭縣": [
+        {
+            name: "幾米公園",
+            description: "幾米公園位於宜蘭市，利用知名繪本作家幾米的作品作為公共藝術主題，設置許多具有故事性的裝置作品。園區結合藝術、城市景觀與休閒空間，吸引遊客拍照及散步。這裡也展現宜蘭透過文化創意與公共藝術活化市區空間的特色。",
+            image: "images/jimipark.jpg"
+        },
+        {
+            name: "礁溪溫泉公園",
+            description: "礁溪溫泉公園位於宜蘭縣礁溪鄉，結合當地豐富的溫泉資源與休閒環境。園區提供民眾散步及體驗溫泉文化的空間，周邊也有許多溫泉旅館與特色商店。礁溪溫泉是宜蘭重要的觀光資源，吸引許多旅客前來放鬆與休閒。",
+            image: "images/jiaoxi-park.jpg"
+        }
+    ],
+
+    "花蓮縣": [
+        {
+            name: "太魯閣國家公園",
+            description: "太魯閣國家公園以壯麗的大理岩峽谷、山岳及河流景觀聞名，是台灣重要的自然保護區。園區擁有豐富的地質、生態與原住民族文化資源。遊客可以欣賞特殊的峽谷地形與自然景觀，旅遊前應留意官方公告，確認步道與道路是否開放。",
+            image: "images/taroko.jpg"
+        },
+        {
+            name: "七星潭",
+            description: "七星潭位於花蓮縣新城鄉，是以海灣與礫石海灘聞名的自然景點。這裡可以欣賞太平洋海景、遠方山脈及海浪拍岸的景象，也設有自行車道與休憩空間。七星潭是花蓮重要的觀光地點，適合散步、欣賞海景及體驗東部自然環境。",
+            image: "images/qixingtan.jpg"
+        }
+    ],
+
+    "台東縣": [
+        {
+            name: "三仙台",
+            description: "三仙台位於台東縣成功鎮，是台東著名的海岸觀光景點，以特殊的八拱跨海步橋及壯麗海景聞名。島上擁有豐富的海岸地形與自然生態，遊客可以沿著步道欣賞海蝕地形及太平洋景色。這裡也具有重要的地質與觀光價值。",
+            image: "images/sanxiantai.jpg"
+        },
+        {
+            name: "伯朗大道",
+            description: "伯朗大道位於台東縣池上鄉，以廣闊稻田、筆直道路及遠方山景聞名。道路兩旁沒有電線桿，形成開闊整齊的田園景觀，也因廣告拍攝而受到更多關注。遊客可以騎自行車欣賞稻田風光，感受池上農村環境與台東悠閒的生活特色。",
+            image: "images/brown-avenue.webp"
+        }
+    ],
+
+    "澎湖縣": [
+        {
+            name: "雙心石滬",
+            description: "雙心石滬位於澎湖縣七美鄉，是由傳統石滬構成的特殊雙心造型景觀。石滬利用潮汐變化捕魚，展現早期居民順應自然環境的生活智慧。除了具有觀光價值，也代表澎湖傳統漁業文化。遊客可以從岸邊欣賞特殊造型與周圍海岸景色。"
+        },
+        {
+            name: "澎湖跨海大橋",
+            description: "澎湖跨海大橋連接白沙鄉與西嶼鄉，是當地重要的交通建設與觀光地標。橋梁橫跨海面，周圍可以欣賞澎湖獨特的海岸景觀，也是遊客環島旅行時經常經過的地點。這座橋不僅改善離島交通，也成為澎湖具有代表性的風景之一。"
+        }
+    ],
+
+    "金門縣": [
+        {
+            name: "莒光樓",
+            description: "莒光樓位於金門縣金城鎮，是金門重要的歷史地標之一，建築融合傳統中式風格與戰地文化特色。過去曾作為展示金門戰地建設與歷史的重要場所，現在則成為遊客認識金門歷史的觀光景點。周邊也能欣賞金門市區與傳統聚落景觀。"
+        },
+        {
+            name: "翟山坑道",
+            description: "翟山坑道位於金門縣古崗村，是早期為軍事運輸與戰備需求而開鑿的坑道。坑道以花崗岩開鑿而成，內部設有水道與通道，展現當時特殊的軍事工程技術。現在開放部分區域供民眾參觀，是認識金門戰地歷史與軍事文化的重要景點。"
+        }
+    ],
+
+    "連江縣": [
+        {
+            name: "芹壁聚落",
+            description: "芹壁聚落位於馬祖北竿，是保存完整的傳統閩東石頭屋聚落。房屋多以花崗岩建造，依山面海排列，形成獨特的聚落景觀。遊客可以漫步在巷弄間，欣賞傳統建築與海岸風光，也能透過地方文化了解馬祖居民過去的生活方式。"
+        },
+        {
+            name: "北海坑道",
+            description: "北海坑道位於馬祖南竿，是早期軍事建設所留下的特殊坑道景點。坑道以人工開鑿方式深入岩壁，內部空間與水道展現當時軍事工程的規模。現在成為認識馬祖戰地歷史的重要場所，遊客可以透過參觀了解當地過去的防衛任務與歷史背景。"
+        }
+    ]
+};
+
+
+// 取得網址上的縣市名稱
+const params = new URLSearchParams(window.location.search);
+const city = params.get("city") || "台東縣";
+
+const title = document.getElementById("city-title");
+const description = document.getElementById("city-description");
+const list = document.getElementById("attraction-list");
+
+title.textContent = city + "景點介紹";
+
+description.textContent =
+    "以下介紹" + city +
+    "兩個具有代表性的景點，包含景點特色、自然環境及地方文化，讓你更認識這個縣市。";
+
+const attractions = cityAttractions[city];
+
+if (attractions) {
+
+    attractions.forEach((place, index) => {
+
+        const card = document.createElement("section");
+        card.className = "attraction-card";
+
+        const image = place.image
+            ? `<img src="${place.image}" alt="${place.name}">`
+            : `<div class="no-image">${place.name}照片位置</div>`;
+
+        const mapUrl =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(city + " " + place.name);
+
+        const searchUrl =
+            "https://www.google.com/search?q=" +
+            encodeURIComponent(city + " " + place.name);
+
+        card.innerHTML = `
+            ${image}
+
+            <div class="card-content">
+                <h3>${index + 1}. ${place.name}</h3>
+
+                <p>${place.description}</p>
+
+                <a class="google-link"
+                   href="${searchUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Google 搜尋景點
+                </a>
+
+                <a class="map-link"
+                   href="${mapUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    查看 Google Maps 地點
+                </a>
+            </div>
+        `;
+
+        list.appendChild(card);
+    });
+
+} else {
+    list.innerHTML = "<p>目前沒有這個縣市的景點資料。</p>";
+}
+</script>
+
+</body>
+</html>

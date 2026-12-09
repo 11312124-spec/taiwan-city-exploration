@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市議題介紹｜台灣城市探索</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .issue-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 760px;
+            margin: 20px auto;
+        }
+
+        .issue-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .issue-card h3 {
+            color: #245b83;
+            font-size: 17px;
+            margin-top: 0;
+        }
+
+        .issue-card p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        @media screen and (max-width: 768px) {
+            .issue-list {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="city-title">城市議題介紹</h1>
+    <p>認識台灣各地的城市發展與生活挑戰</p>
+</header>
+
+<main>
+    <h2 id="page-title">重要城市議題</h2>
+
+    <div class="issue-list" id="issue-list"></div>
+
+    <a href="index.html" class="back-button">返回台灣地圖</a>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const city = params.get("city") || "台東縣";
+
+const cityIssues = {
+    "台北市": [
+        {
+            name: "交通壅塞與通勤問題",
+            description: "台北市人口密集，上下班尖峰時段道路車流量大，容易出現交通壅塞，也增加通勤時間與空氣污染問題。"
+        },
+        {
+            name: "高房價與居住負擔",
+            description: "台北市房價與租金相對較高，年輕族群及一般家庭面臨較大的居住壓力，如何提供可負擔的住宅是重要課題。"
+        }
+    ],
+    "新北市": [
+        {
+            name: "人口成長與都市發展",
+            description: "新北市人口眾多，不同區域發展程度不一，如何完善公共設施、交通與生活服務，是都市發展的重要課題。"
+        },
+        {
+            name: "通勤交通需求",
+            description: "許多居民往返台北市工作與就學，尖峰時段交通需求大，如何提升跨區大眾運輸效率是重要議題。"
+        }
+    ],
+    "基隆市": [
+        {
+            name: "人口老化與人口流失",
+            description: "基隆市面臨人口老化與年輕人口外移問題，如何增加就業機會並改善生活環境，是地方發展的重要挑戰。"
+        },
+        {
+            name: "港口城市與觀光發展",
+            description: "基隆擁有港口與海洋觀光資源，但如何兼顧港區運作、觀光發展與居民生活，是城市規劃的重要議題。"
+        }
+    ],
+    "桃園市": [
+        {
+            name: "人口快速成長",
+            description: "桃園市因產業發展與交通建設吸引人口移入，公共設施、學校與醫療資源需要持續增加，以因應人口成長。"
+        },
+        {
+            name: "交通建設與通勤問題",
+            description: "桃園市部分地區大眾運輸仍有改善空間，如何提升捷運、公車與道路系統的便利性，是重要課題。"
+        }
+    ],
+    "新竹市": [
+        {
+            name: "科技產業與居住成本",
+            description: "新竹市科技產業發展帶來大量就業機會，也推升部分地區房價與租金，使居住成本成為民眾關注的問題。"
+        },
+        {
+            name: "交通壅塞問題",
+            description: "科技園區上下班時段車流集中，容易造成道路壅塞，如何改善通勤交通與大眾運輸是重要議題。"
+        }
+    ],
+    "新竹縣": [
+        {
+            name: "人口快速移入",
+            description: "新竹縣部分地區因科技產業發展吸引人口移入，住宅、學校及公共設施需要配合人口成長。"
+        },
+        {
+            name: "城鄉資源差距",
+            description: "新竹縣不同鄉鎮的交通、醫療與教育資源分布不均，如何縮小城鄉差距是地方發展的重要課題。"
+        }
+    ],
+    "苗栗縣": [
+        {
+            name: "青年人口外流",
+            description: "部分青年因工作與升學機會移往其他縣市，造成地方人口老化，如何創造在地就業機會是重要議題。"
+        },
+        {
+            name: "觀光產業發展",
+            description: "苗栗擁有客家文化、山線景觀與農業資源，如何發展觀光並兼顧環境與地方文化，是重要課題。"
+        }
+    ],
+    "台中市": [
+        {
+            name: "空氣污染問題",
+            description: "台中市人口與產業活動密集，交通及工業排放可能影響空氣品質，如何改善污染是重要環境議題。"
+        },
+        {
+            name: "交通與都市擴張",
+            description: "台中市都市範圍持續發展，部分區域交通需求增加，如何完善大眾運輸及道路規劃是重要課題。"
+        }
+    ],
+    "彰化縣": [
+        {
+            name: "農業人口老化",
+            description: "彰化縣農業發展歷史悠久，但部分農村面臨人口老化與青年投入不足的問題，影響農業長期發展。"
+        },
+        {
+            name: "產業污染與環境保護",
+            description: "部分工業活動可能帶來空氣、水質與廢棄物管理問題，如何兼顧產業發展及環境保護是重要議題。"
+        }
+    ],
+    "南投縣": [
+        {
+            name: "觀光發展與環境保護",
+            description: "南投擁有日月潭、清境等觀光資源，遊客增加也可能帶來垃圾、交通與自然環境負擔。"
+        },
+        {
+            name: "偏遠地區交通問題",
+            description: "南投部分山區交通不便，大眾運輸班次有限，居民就醫、就學與日常生活可能受到影響。"
+        }
+    ],
+    "雲林縣": [
+        {
+            name: "農村人口老化",
+            description: "雲林以農業為重要產業，部分地區面臨青年外流與農業人口老化問題，影響農村發展。"
+        },
+        {
+            name: "地層下陷與水資源",
+            description: "部分地區長期抽取地下水，可能造成地層下陷，如何改善用水管理與農業灌溉是重要課題。"
+        }
+    ],
+    "嘉義市": [
+        {
+            name: "高齡化與人口結構",
+            description: "嘉義市面臨人口高齡化問題，長期照顧、醫療服務及友善生活環境的需求逐漸增加。"
+        },
+        {
+            name: "地方產業與商圈發展",
+            description: "傳統商圈面臨消費型態改變與大型商業設施競爭，如何吸引人潮並活化地方經濟是重要議題。"
+        }
+    ],
+    "嘉義縣": [
+        {
+            name: "青年人口外流",
+            description: "部分青年因升學與就業機會移往其他縣市，造成農村人口減少，地方產業也面臨人力不足問題。"
+        },
+        {
+            name: "農業轉型與發展",
+            description: "嘉義縣以農業為重要經濟來源，如何導入科技、改善農產品銷售並提升農業競爭力，是重要課題。"
+        }
+    ],
+    "台南市": [
+        {
+            name: "古蹟保存與都市發展",
+            description: "台南擁有豐富歷史文化資產，都市建設與觀光發展需要兼顧古蹟保存及居民生活需求。"
+        },
+        {
+            name: "水資源與缺水問題",
+            description: "台南降雨分布不均，農業與產業用水需求高，如何提升水資源管理及供水穩定度是重要議題。"
+        }
+    ],
+    "高雄市": [
+        {
+            name: "空氣品質與工業污染",
+            description: "高雄工業活動及交通運輸密集，空氣污染與環境品質受到關注，如何兼顧產業和環境是重要課題。"
+        },
+        {
+            name: "港灣轉型與產業發展",
+            description: "高雄正推動港灣與都市轉型，如何創造新的產業機會並提升居民生活品質，是城市發展的重要議題。"
+        }
+    ],
+    "屏東縣": [
+        {
+            name: "農業發展與氣候變遷",
+            description: "屏東農業容易受到高溫、豪雨及颱風影響，如何提升農業韌性並降低氣候風險是重要課題。"
+        },
+        {
+            name: "偏遠地區醫療與交通",
+            description: "部分偏遠鄉鎮醫療資源及公共運輸較有限，居民就醫與交通便利性仍有改善空間。"
+        }
+    ],
+    "宜蘭縣": [
+        {
+            name: "觀光發展與環境負擔",
+            description: "宜蘭觀光活動帶動地方經濟，但假日車流與遊客增加，也可能造成交通壅塞及環境負擔。"
+        },
+        {
+            name: "青年就業與人口外流",
+            description: "部分青年因工作機會與薪資條件移往其他縣市，如何發展在地產業並留住人才是重要議題。"
+        }
+    ],
+    "花蓮縣": [
+        {
+            name: "地震與災害防治",
+            description: "花蓮位於地震活動較頻繁的區域，如何強化建築安全、災害應變及道路修復能力，是重要課題。"
+        },
+        {
+            name: "觀光產業與交通",
+            description: "花蓮觀光發展仰賴交通運輸，但部分地區交通選擇有限，如何提升交通便利性並穩定觀光產業是重要議題。"
+        }
+    ],
+    "台東縣": [
+        {
+            name: "人口外流與高齡化",
+            description: "台東部分地區的年輕人口因求學與工作機會不足而移往其他縣市，使得地方人口結構逐漸高齡化，也增加長期照顧與醫療服務的需求。"
+        },
+        {
+            name: "交通與公共運輸",
+            description: "台東地區幅員廣大，部分偏遠地區大眾運輸班次較少，居民在就醫、就學及日常生活上可能需要依賴私人交通工具，因此改善公共運輸是重要的城市議題。"
+        }
+    ],
+    "澎湖縣": [
+        {
+            name: "觀光季節性與地方經濟",
+            description: "澎湖觀光具有明顯淡旺季差異，如何穩定全年經濟活動並創造多元就業機會是地方發展的重要課題。"
+        },
+        {
+            name: "水資源與離島供水",
+            description: "澎湖自然水資源有限，旅遊旺季用水需求增加，如何提升供水穩定性與節約用水是重要議題。"
+        }
+    ],
+    "金門縣": [
+        {
+            name: "離島交通與對外聯繫",
+            description: "金門居民對外交通仰賴航空及海運，天候可能影響交通安排，如何提升交通穩定性是重要課題。"
+        },
+        {
+            name: "文化資產保存",
+            description: "金門擁有豐富閩南聚落與戰地文化資產，如何在觀光發展中維護歷史建築與地方特色是重要議題。"
+        }
+    ],
+    "連江縣": [
+        {
+            name: "離島醫療與公共服務",
+            description: "連江縣由多個島嶼組成，醫療及公共服務資源較有限，如何提升居民就醫與生活便利性是重要課題。"
+        },
+        {
+            name: "觀光發展與人口問題",
+            description: "觀光是地方經濟的重要來源，但人口規模小且青年外流，如何創造穩定工作機會並維持地方發展是重要議題。"
+        }
+    ]
+};
+
+const issues = cityIssues[city] || cityIssues["台東縣"];
+
+document.getElementById("city-title").textContent =
+    city + "城市議題";
+
+document.getElementById("page-title").textContent =
+    city + "重要城市議題";
+
+const issueList = document.getElementById("issue-list");
+
+issues.forEach((issue, index) => {
+    const searchUrl = "https://www.google.com/search?q="
+        + encodeURIComponent(city + " " + issue.name);
+
+    issueList.innerHTML += `
+        <div class="issue-card">
+            <h3>${index + 1}. ${issue.name}</h3>
+            <p>${issue.description}</p>
+            <a class="google-link"
+               href="${searchUrl}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Google 搜尋相關資料
+            </a>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>

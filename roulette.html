@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>縣市隨機抽選｜台灣城市探索</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .roulette-container {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .roulette-container h1 {
+            color: #245b83;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .roulette-container .intro {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .roulette-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 35px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        }
+
+        .roulette-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        #result {
+            min-height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #245b83;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 15px 0 25px;
+        }
+
+        .roulette-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #245b83;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.2s;
+        }
+
+        .roulette-btn:hover {
+            background: #174467;
+        }
+
+        .back-btn {
+            background: #777;
+        }
+
+        .back-btn:hover {
+            background: #555;
+        }
+
+        @media (max-width: 600px) {
+            .roulette-container h1 {
+                font-size: 27px;
+            }
+
+            #result {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="roulette-container">
+
+        <h1>縣市隨機抽選</h1>
+
+        <p class="intro">還沒決定去哪裡嗎？讓我們幫你決定！</p>
+
+        <div class="roulette-box">
+
+            <div class="roulette-icon">🎯</div>
+
+            <h2>今天要探索哪個縣市？</h2>
+
+            <div id="result">準備好了嗎？</div>
+
+            <button class="roulette-btn" onclick="drawCity()">
+                開始抽選
+            </button>
+
+            <a href="map.html" class="roulette-btn">
+    前往台灣地圖
+</a>
+            <a href="start.html" class="roulette-btn back-btn">
+                返回首頁
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+        const cities = [
+            "台北市", "新北市", "基隆市",
+            "桃園市", "新竹市", "新竹縣",
+            "苗栗縣", "台中市", "彰化縣",
+            "南投縣", "雲林縣", "嘉義市",
+            "嘉義縣", "台南市", "高雄市",
+            "屏東縣", "宜蘭縣", "花蓮縣",
+            "台東縣", "澎湖縣", "金門縣",
+            "連江縣"
+        ];
+
+        function drawCity() {
+            const result = document.getElementById("result");
+            const button = document.querySelector(".roulette-btn");
+
+            button.disabled = true;
+            button.textContent = "抽選中...";
+
+            let count = 0;
+
+            const animation = setInterval(() => {
+                const randomCity =
+                    cities[Math.floor(Math.random() * cities.length)];
+
+                result.textContent = randomCity;
+                count++;
+
+                if (count >= 15) {
+                    clearInterval(animation);
+
+                    const finalCity =
+                        cities[Math.floor(Math.random() * cities.length)];
+
+                    result.textContent = "🎉 " + finalCity;
+                    button.disabled = false;
+                    button.textContent = "重新抽選";
+                }
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>

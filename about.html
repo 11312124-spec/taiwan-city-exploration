@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網站優缺點｜台灣城市探索</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #f2f5f7;
+        }
+
+        /* 主要版面 */
+        .about-container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 10px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        /* 頁面標題 */
+        .about-header {
+            grid-column: 1 / -1;
+            text-align: center !important;
+            padding: 35px 20px !important;
+            margin: 0 0 5px !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            border-radius: 0 !important;
+            min-height: auto !important;
+            height: auto !important;
+            position: static !important;
+            display: block !important;
+        }
+
+        .about-header h1 {
+            color: #245b83 !important;
+            font-size: 34px;
+            margin: 0 0 12px !important;
+            padding: 0 !important;
+            background: transparent !important;
+            text-align: center !important;
+        }
+
+        .about-header p {
+            color: #66727c !important;
+            font-size: 16px;
+            line-height: 1.9;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+            text-align: center !important;
+        }
+
+        /* 內容卡片 */
+        .about-section {
+            background: white !important;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .about-section h2 {
+            color: #245b83;
+            font-size: 21px;
+            margin: 0 0 20px;
+            padding-left: 13px;
+            border-left: 5px solid #26845b;
+            text-align: left;
+        }
+
+        .about-section p {
+            color: #4b5560;
+            font-size: 16px;
+            line-height: 2;
+            margin: 0;
+            text-align: left;
+        }
+
+        .about-section ul {
+            padding-left: 22px;
+            margin: 0;
+            text-align: left;
+        }
+
+        .about-section li {
+            color: #4b5560;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        /* 設計理念與未來改善方向橫跨整排 */
+        .about-section:nth-of-type(1),
+        .about-section:nth-of-type(4) {
+            grid-column: 1 / -1;
+        }
+
+        /* 返回按鈕 */
+        .back-button {
+            grid-column: 1 / -1;
+            display: block;
+            width: fit-content;
+            margin: 15px auto 35px;
+            padding: 13px 30px;
+            background: #245b83;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background: #174467;
+            transform: translateY(-2px);
+        }
+
+        /* 手機版 */
+        @media (max-width: 700px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                width: 94%;
+                margin: 20px auto;
+                gap: 16px;
+            }
+
+            .about-header,
+            .about-section:nth-of-type(1),
+            .about-section:nth-of-type(4),
+            .back-button {
+                grid-column: 1;
+            }
+
+            .about-header {
+                padding: 25px 10px !important;
+            }
+
+            .about-header h1 {
+                font-size: 28px;
+            }
+
+            .about-section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="about-container">
+
+        <!-- 網站標題 -->
+        <header class="about-header">
+            <h1>網站優缺點</h1>
+            <p>
+                透過台灣城市探索網站，讓使用者認識各縣市的特色景點，
+                並了解不同城市的觀光資源與相關議題。
+            </p>
+        </header>
+
+        <!-- 設計理念 -->
+        <section class="about-section">
+            <h2>一、網站設計理念</h2>
+            <p>
+                本網站以台灣各縣市觀光探索為主題，
+                利用互動式地圖作為主要入口，讓使用者可以選擇想了解的縣市，
+                查看當地景點介紹與城市議題。
+                此外，也加入隨機抽選功能，
+                讓尚未決定旅遊目的地的使用者能以不同方式探索台灣。
+            </p>
+        </section>
+
+        <!-- 網站優點 -->
+        <section class="about-section">
+            <h2>二、網站優點</h2>
+            <ul>
+                <li>提供台灣 22 個縣市的互動式地圖，方便使用者選擇目的地。</li>
+                <li>每個縣市提供兩個代表性景點，搭配圖片與文字介紹。</li>
+                <li>提供 Google Maps 查詢連結，方便使用者了解景點位置。</li>
+                <li>加入縣市隨機抽選功能，增加網站的趣味性與互動性。</li>
+                <li>介紹各縣市的城市議題，讓使用者不只認識觀光景點，也能了解地方特色與問題。</li>
+                <li>採用響應式網頁設計，支援電腦與手機瀏覽。</li>
+            </ul>
+        </section>
+
+        <!-- 網站缺點 -->
+        <section class="about-section">
+            <h2>三、網站缺點與限制</h2>
+            <ul>
+                <li>每個縣市目前僅介紹兩個景點，景點資訊仍有擴充空間。</li>
+                <li>部分景點介紹以基本資訊為主，缺少門票、營業時間及詳細旅遊建議。</li>
+                <li>景點資訊與圖片需要人工整理及更新，無法保證即時性。</li>
+                <li>Google Maps 等外部服務需要網路連線才能正常使用。</li>  
+            </ul>
+        </section>
+
+        <!-- 未來改善方向 -->
+        <section class="about-section">
+            <h2>四、未來改善方向</h2>
+            <ul>
+                <li>增加各縣市的景點數量，提供更完整的旅遊資訊。</li>
+                <li>增加交通方式、門票及營業時間等資訊。</li>
+                <li>加入旅遊行程規劃與景點收藏功能。</li>
+            </ul>
+        </section>
+
+        <!-- 返回地圖 -->
+        <a href="map.html" class="back-button">
+            返回台灣地圖
+        </a>
+
+    </main>
+
+</body>
+</html>

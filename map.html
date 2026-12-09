@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣城市探索</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .map-header {
+            position: relative;
+        }
+
+        .about-link {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            display: inline-block;
+            padding: 10px 18px;
+            background: #245b83;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .about-link:hover {
+            background: #174467;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .map-header {
+                padding-top: 65px;
+            }
+
+            .about-link {
+                top: 12px;
+                right: 12px;
+                font-size: 13px;
+                padding: 8px 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="map-header">
+
+        <a href="about.html" class="about-link">
+            網站優缺點
+        </a>
+
+        <h1>台灣城市探索</h1>
+        <p>探索台灣各地景點，認識城市特色與議題</p>
+
+    </header>
+
+    <main>
+        <h2>選擇你想探索的縣市</h2>
+
+        <div class="map-container">
+            <div id="taiwan-map-container"></div>
+        </div>
+    </main>
+
+    <script src="taiwan-map.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

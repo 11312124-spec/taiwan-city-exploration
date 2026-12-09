@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣城市探索</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .start-container {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .start-container h1 {
+            font-size: 38px;
+            color: #245b83;
+            margin-bottom: 12px;
+        }
+
+        .start-container p {
+            color: #666;
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .start-options {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 750px;
+        }
+
+        .start-card {
+            width: 280px;
+            padding: 35px 25px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        .start-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+        }
+
+        .start-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .start-card h2 {
+            color: #245b83;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .start-card p {
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .start-container h1 {
+                font-size: 30px;
+            }
+
+            .start-card {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="start-container">
+
+        <h1>台灣城市探索</h1>
+
+        <p>探索台灣各地景點，認識城市特色與議題</p>
+
+        <div class="start-options">
+
+            <a href="map.html" class="start-card">
+                <div class="start-icon">🗺️</div>
+                <h2>我已經想好去哪個縣市</h2>
+                <p>直接進入台灣地圖，選擇想探索的城市。</p>
+            </a>
+
+            <a href="roulette.html" class="start-card">
+                <div class="start-icon">🎯</div>
+                <h2>我還沒決定去哪裡</h2>
+                <p>透過隨機抽選，幫你決定下一個探索目的地。</p>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
