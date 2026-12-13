@@ -1,0 +1,276 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background-color: #f3f6fa;
+    color: #333;
+}
+
+header {
+    background-color: #245b83;
+    color: white;
+    text-align: center;
+    padding: 16px 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 12px;
+    text-align: center;
+}
+
+main h2 {
+    color: #245b83;
+    margin-bottom: 16px;
+    font-size: 19px;
+}
+
+/* =========================
+   台灣地圖周圍海洋
+========================= */
+
+.map-container {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: 1050px;
+    min-height: 560px;
+
+    margin: 0 auto;
+    padding: 35px 12px;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #d9f2fc,
+            #a9dced 50%,
+            #d1eff8
+        );
+
+    box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.45),
+        0 4px 14px rgba(40, 120, 160, 0.08);
+}
+
+/* 第一層：海面波浪 */
+.map-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'%3E%3Cpath d='M-20 25 Q20 5 60 25 T140 25 T220 25 T300 25' fill='none' stroke='%23ffffff' stroke-width='2' opacity='.65'/%3E%3Cpath d='M-20 65 Q20 45 60 65 T140 65 T220 65 T300 65' fill='none' stroke='%234babc9' stroke-width='1.5' opacity='.35'/%3E%3C/svg%3E");
+
+    background-size: 220px 100px;
+    background-repeat: repeat;
+
+    animation: seaWaveOne 12s linear infinite;
+}
+
+/* 第二層：淡白色海浪 */
+.map-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' viewBox='0 0 260 120'%3E%3Cpath d='M-30 40 Q15 15 60 40 T150 40 T240 40 T330 40' fill='none' stroke='%23ffffff' stroke-width='3' opacity='.4'/%3E%3Cpath d='M-30 95 Q15 70 60 95 T150 95 T240 95 T330 95' fill='none' stroke='%233d9dbd' stroke-width='1.5' opacity='.3'/%3E%3C/svg%3E");
+
+    background-size: 260px 120px;
+    background-repeat: repeat;
+
+    animation: seaWaveTwo 17s linear infinite;
+}
+
+/* 海浪第一層移動 */
+@keyframes seaWaveOne {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 220px 0;
+    }
+}
+
+/* 海浪第二層反方向移動 */
+@keyframes seaWaveTwo {
+    from {
+        background-position: 260px 0;
+    }
+
+    to {
+        background-position: 0 0;
+    }
+}
+
+/* =========================
+   台灣地圖
+========================= */
+
+#taiwan-map-container {
+    position: relative;
+    z-index: 2;
+
+    width: 320px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 12px;
+
+    background-color: transparent;
+    border-radius: 10px;
+}
+
+#taiwan-map-container svg {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+}
+
+#taiwan-map-container svg text {
+    font-size: 11px !important;
+}
+
+/* =========================
+   景點卡片
+========================= */
+
+.attraction-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 760px;
+    margin: 18px auto 0;
+}
+
+.attraction-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.attraction-card img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 14px;
+}
+
+.card-content h3 {
+    color: #245b83;
+    margin-top: 0;
+    font-size: 17px;
+}
+
+.card-content p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Google 地圖連結 */
+.google-link {
+    display: inline-block;
+    background: #245b83;
+    color: white;
+    font-size: 13px;
+    padding: 8px 13px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 6px;
+}
+
+/* 返回按鈕 */
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 17px;
+    background: #245b83;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.google-link:hover,
+.back-button:hover {
+    background: #174365;
+}
+
+/* =========================
+   平板版
+========================= */
+
+@media screen and (max-width: 900px) {
+    .map-container {
+        max-width: 100%;
+        min-height: 500px;
+    }
+}
+
+/* =========================
+   手機版
+========================= */
+
+@media screen and (max-width: 768px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    main {
+        margin: 12px auto;
+        padding: 10px;
+    }
+
+    .attraction-list {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        gap: 14px;
+    }
+
+    .attraction-card img {
+        height: 180px;
+    }
+
+    .map-container {
+        width: 100%;
+        max-width: 100%;
+        min-height: 440px;
+        padding: 18px 8px;
+        border-radius: 16px;
+    }
+}
+
+/* 減少動態效果設定 */
+@media (prefers-reduced-motion: reduce) {
+    .map-container::before,
+    .map-container::after {
+        animation: none;
+    }
+}
