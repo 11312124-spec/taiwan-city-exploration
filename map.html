@@ -12,10 +12,15 @@
             position: relative;
         }
 
-        .about-link {
+        .header-buttons {
             position: absolute;
             top: 20px;
             right: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .header-link {
             display: inline-block;
             padding: 10px 18px;
             background: #245b83;
@@ -26,21 +31,41 @@
             transition: 0.2s;
         }
 
-        .about-link:hover {
+        .header-link:hover {
             background: #174467;
             transform: translateY(-2px);
         }
 
+        .about-link {
+            background: #26845b;
+        }
+
+        .about-link:hover {
+            background: #176641;
+        }
+
+        .air-link {
+            background: #d18b32;
+        }
+
+        .air-link:hover {
+            background: #ad6d1d;
+        }
+
         @media (max-width: 600px) {
             .map-header {
-                padding-top: 65px;
+                padding-top: 75px;
             }
 
-            .about-link {
+            .header-buttons {
                 top: 12px;
                 right: 12px;
-                font-size: 13px;
-                padding: 8px 13px;
+                gap: 6px;
+            }
+
+            .header-link {
+                font-size: 12px;
+                padding: 8px 10px;
             }
         }
     </style>
@@ -50,9 +75,21 @@
 
     <header class="map-header">
 
-        <a href="about.html" class="about-link">
-            網站優缺點
-        </a>
+        <div class="header-buttons">
+
+            <a href="index.html" class="header-link">
+                返回首頁
+            </a>
+
+            <a href="about.html" class="header-link about-link">
+                網站優缺點
+            </a>
+
+            <a href="air-quality.html" class="header-link air-link">
+                全台空氣品質
+            </a>
+
+        </div>
 
         <h1>台灣城市探索</h1>
         <p>探索台灣各地景點，認識城市特色與議題</p>
