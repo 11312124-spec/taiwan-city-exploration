@@ -74,6 +74,11 @@
             background: #174467;
         }
 
+        .roulette-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
         .back-btn {
             background: #777;
         }
@@ -110,7 +115,10 @@
 
             <div id="result">準備好了嗎？</div>
 
-            <button class="roulette-btn" onclick="drawCity()">
+            <button
+                id="drawButton"
+                class="roulette-btn"
+                onclick="drawCity()">
                 開始抽選
             </button>
 
@@ -139,8 +147,9 @@
         ];
 
         function drawCity() {
+
             const result = document.getElementById("result");
-            const button = document.querySelector(".roulette-btn");
+            const button = document.getElementById("drawButton");
 
             button.disabled = true;
             button.textContent = "抽選中...";
@@ -148,22 +157,34 @@
             let count = 0;
 
             const animation = setInterval(() => {
+
                 const randomCity =
                     cities[Math.floor(Math.random() * cities.length)];
 
                 result.textContent = randomCity;
+
                 count++;
 
                 if (count >= 15) {
+
                     clearInterval(animation);
 
                     const finalCity =
                         cities[Math.floor(Math.random() * cities.length)];
 
                     result.textContent = "🎉 " + finalCity;
-                    button.disabled = false;
-                    button.textContent = "重新抽選";
+
+                    button.textContent = "即將前往" + finalCity + "...";
+
+                    setTimeout(() => {
+
+                        window.location.href =
+                            "attractions.html?city=" +
+                            encodeURIComponent(finalCity);
+
+                    }, 1200);
                 }
+
             }, 100);
         }
     </script>
