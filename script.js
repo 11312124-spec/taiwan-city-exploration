@@ -144,7 +144,7 @@ if (svg) {
         "TW-PIF": { x: -15, y: -12 }
     };
 
-    // 建立縣市放大樣式
+    // 建立縣市放大與外框樣式
     const mapStyle = document.createElementNS(
         "http://www.w3.org/2000/svg",
         "style"
@@ -153,16 +153,23 @@ if (svg) {
     mapStyle.textContent = `
         path[id^="TW-"] {
             cursor: pointer;
+            transition: transform 0.3s ease;
+            transform-box: fill-box;
+            transform-origin: center;
         }
 
         path[id^="TW-"].selected {
+            transform: scale(1.2);
             stroke: #245b83;
             stroke-width: 2;
+            stroke-linejoin: round;
+            stroke-linecap: round;
         }
     `;
 
     svg.appendChild(mapStyle);
 
+    // 建立縣市名稱及點擊事件
     for (const id in cityNames) {
 
         const area = svg.querySelector(`#${id}`);
@@ -200,6 +207,7 @@ if (svg) {
         label.setAttribute("stroke-width", "2");
         label.setAttribute("paint-order", "stroke");
         label.setAttribute("pointer-events", "none");
+
         label.textContent = cityNames[id];
 
         svg.appendChild(label);
@@ -211,24 +219,18 @@ if (svg) {
 
             event.stopPropagation();
 
-            // 已放大的縣市再次點擊：開啟選單
-            if (this.dataset.enlarged === "true") {
+            // 再次點擊目前放大的縣市：開啟選單
+            if (this.classList.contains("selected")) {
                 showCityPopup(cityNames[id]);
                 return;
             }
 
-            // 計算縣市中心點
-            const bounds = this.getBBox();
-            const centerX = bounds.x + bounds.width / 2;
-            const centerY = bounds.y + bounds.height / 2;
+            // 取消其他縣市的放大狀態
+            svg.querySelectorAll('path[id^="TW-"].selected').forEach(city => {
+                city.classList.remove("selected");
+            });
 
-            // 使用 SVG 原生 transform 放大
-            this.setAttribute(
-                "transform",
-                `translate(${centerX} ${centerY}) scale(1.2) translate(${-centerX} ${-centerY})`
-            );
-
-            this.dataset.enlarged = "true";
+            // 只放大目前點擊的縣市
             this.classList.add("selected");
 
         });

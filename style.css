@@ -152,7 +152,7 @@ main h2 {
     position: relative;
     z-index: 2;
 
-    width: 320px;
+    width: 500px;
     max-width: 100%;
     margin: 0 auto;
     padding: 12px;
@@ -293,4 +293,14 @@ main h2 {
     .map-container::after {
         animation: none;
     }
+}
+
+/* =========================
+   首頁、景點介紹、城市議題頁面使用白色背景
+========================= */
+
+body.home-page,
+body.attractions-page,
+body.issues-page {
+    background: #ffffff !important;
 }
