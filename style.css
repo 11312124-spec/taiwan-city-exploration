@@ -145,7 +145,7 @@ main h2 {
 }
 
 /* =========================
-   台灣地圖
+   台灣地圖基本設定
 ========================= */
 
 #taiwan-map-container {
@@ -169,6 +169,17 @@ main h2 {
 
 #taiwan-map-container svg text {
     font-size: 11px !important;
+}
+
+/* =========================
+   桌機版：放大台灣地圖
+========================= */
+
+@media screen and (min-width: 769px) {
+    #taiwan-map-container {
+        width: 650px;
+        max-width: 100%;
+    }
 }
 
 /* =========================
