@@ -153,13 +153,9 @@ if (svg) {
     mapStyle.textContent = `
         path[id^="TW-"] {
             cursor: pointer;
-            transition: transform 0.3s ease;
-            transform-box: fill-box;
-            transform-origin: center;
         }
 
         path[id^="TW-"].selected {
-            transform: scale(1.2);
             stroke: #245b83;
             stroke-width: 2;
         }
@@ -216,12 +212,23 @@ if (svg) {
             event.stopPropagation();
 
             // 已放大的縣市再次點擊：開啟選單
-            if (this.classList.contains("selected")) {
+            if (this.dataset.enlarged === "true") {
                 showCityPopup(cityNames[id]);
                 return;
             }
 
-            // 點擊哪個縣市，就放大哪個縣市
+            // 計算縣市中心點
+            const bounds = this.getBBox();
+            const centerX = bounds.x + bounds.width / 2;
+            const centerY = bounds.y + bounds.height / 2;
+
+            // 使用 SVG 原生 transform 放大
+            this.setAttribute(
+                "transform",
+                `translate(${centerX} ${centerY}) scale(1.2) translate(${-centerX} ${-centerY})`
+            );
+
+            this.dataset.enlarged = "true";
             this.classList.add("selected");
 
         });
