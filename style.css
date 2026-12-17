@@ -42,21 +42,22 @@ main h2 {
 
 /* =========================
    台灣地圖周圍海洋
+   海洋背景延伸至整個螢幕
 ========================= */
 
 .map-container {
     position: relative;
     isolation: isolate;
 
-    width: 100%;
-    max-width: 1050px;
+    width: 100vw;
+    max-width: none;
     min-height: 560px;
 
-    margin: 0 auto;
+    margin-left: calc(50% - 50vw);
     padding: 35px 12px;
 
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 0;
 
     background:
         linear-gradient(
@@ -229,8 +230,10 @@ main h2 {
 
 @media screen and (max-width: 900px) {
     .map-container {
-        max-width: 100%;
+        width: 100vw;
+        max-width: none;
         min-height: 500px;
+        margin-left: calc(50% - 50vw);
     }
 }
 
@@ -259,11 +262,12 @@ main h2 {
     }
 
     .map-container {
-        width: 100%;
-        max-width: 100%;
+        width: 100vw;
+        max-width: none;
         min-height: 440px;
+        margin-left: calc(50% - 50vw);
         padding: 18px 8px;
-        border-radius: 16px;
+        border-radius: 0;
     }
 }
 
