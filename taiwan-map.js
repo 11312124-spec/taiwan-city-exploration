@@ -75,3 +75,61 @@ d="M725.95,466.45L726.14,467.6L726.98,468.46L727.04,470.36L726.36,471.2L723.35,4
 </a>
 </svg>
 `;
+
+// 點擊縣市：第一次放大，第二次才開啟縣市視窗
+const mapSvg = mapContainer.querySelector("svg");
+
+if (mapSvg) {
+    const regions = mapSvg.querySelectorAll('path[id^="TW-"]');
+
+    const style = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "style"
+    );
+
+    style.textContent = `
+        path[id^="TW-"] {
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        path[id^="TW-"].selected {
+            transform: scale(1.15);
+            stroke: #245b83;
+            stroke-width: 2;
+        }
+
+        svg.has-selection path[id^="TW-"]:not(.selected) {
+            opacity: 0.4;
+        }
+    `;
+
+    mapSvg.appendChild(style);
+
+    let selectedRegion = null;
+
+    regions.forEach(region => {
+        region.addEventListener("click", function (event) {
+
+            // 第二次點擊同一個縣市：放行給 script.js 開啟視窗
+            if (selectedRegion === this) {
+                return;
+            }
+
+            // 第一次點擊或切換其他縣市：只放大，不開視窗
+            event.stopImmediatePropagation();
+
+            if (selectedRegion) {
+                selectedRegion.classList.remove("selected");
+            }
+
+            selectedRegion = this;
+
+            this.classList.add("selected");
+            mapSvg.classList.add("has-selection");
+        });
+    });
+}
+
