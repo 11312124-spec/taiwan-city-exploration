@@ -27,12 +27,14 @@ const cityNames = {
 
 // 取得台灣 SVG 地圖
 const svg = document.querySelector("#taiwan-map-container svg");
+
 // 將嘉義市區域移到地圖最上層，避免被嘉義縣覆蓋
 const chiayiCityArea = svg?.querySelector("#TW-CYI");
 
 if (chiayiCityArea) {
     svg.appendChild(chiayiCityArea);
 }
+
 // 建立縣市彈出視窗
 function createCityPopup() {
     const overlay = document.createElement("div");
@@ -99,7 +101,6 @@ function createCityPopup() {
             const type = this.dataset.type;
             const city = document.getElementById("popup-city-name").textContent;
 
-            // 前往對應的景點介紹或城市議題頁面
             if (type === "attractions") {
                 window.location.href =
                     "attractions.html?city=" + encodeURIComponent(city);
@@ -143,7 +144,34 @@ if (svg) {
         "TW-PIF": { x: -15, y: -12 }
     };
 
+    // 建立縣市放大與外框樣式
+    const mapStyle = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "style"
+    );
+
+    mapStyle.textContent = `
+        path[id^="TW-"] {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        path[id^="TW-"].selected {
+            transform: scale(1.2);
+            stroke: #245b83;
+            stroke-width: 2;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+        }
+    `;
+
+    svg.appendChild(mapStyle);
+
+    // 建立縣市名稱及點擊事件
     for (const id in cityNames) {
+
         const area = svg.querySelector(`#${id}`);
 
         if (!area) {
@@ -151,6 +179,7 @@ if (svg) {
             continue;
         }
 
+        // 計算縣市名稱位置
         const bounds = area.getBBox();
 
         let x = bounds.x + bounds.width / 2;
@@ -161,6 +190,7 @@ if (svg) {
             y += offsets[id].y;
         }
 
+        // 建立縣市名稱標籤
         const label = document.createElementNS(
             "http://www.w3.org/2000/svg",
             "text"
@@ -177,14 +207,32 @@ if (svg) {
         label.setAttribute("stroke-width", "2");
         label.setAttribute("paint-order", "stroke");
         label.setAttribute("pointer-events", "none");
+
         label.textContent = cityNames[id];
 
         svg.appendChild(label);
 
         area.style.cursor = "pointer";
 
-        area.addEventListener("click", function () {
-            showCityPopup(cityNames[id]);
+        // 縣市點擊功能
+        area.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            // 再次點擊目前放大的縣市：開啟選單
+            if (this.classList.contains("selected")) {
+                showCityPopup(cityNames[id]);
+                return;
+            }
+
+            // 取消其他縣市的放大狀態
+            svg.querySelectorAll('path[id^="TW-"].selected').forEach(city => {
+                city.classList.remove("selected");
+            });
+
+            // 只放大目前點擊的縣市
+            this.classList.add("selected");
+
         });
     }
 

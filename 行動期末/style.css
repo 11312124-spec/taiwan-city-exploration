@@ -1,12 +1,27 @@
 
+/* =========================
+   全站基本設定
+========================= */
+
 * {
     box-sizing: border-box;
 }
 
+html,
 body {
+    width: 100%;
     margin: 0;
+    overflow-x: hidden;
+}
+
+body {
     font-family: "Microsoft JhengHei", sans-serif;
-    background-color: #f3f6fa;
+    background: linear-gradient(
+        145deg,
+        #d9f2fc,
+        #a9dced 50%,
+        #d1eff8
+    );
     color: #333;
 }
 
@@ -42,21 +57,25 @@ main h2 {
 
 /* =========================
    台灣地圖周圍海洋
+   延伸至瀏覽器左右兩側
 ========================= */
 
 .map-container {
     position: relative;
     isolation: isolate;
 
-    width: 100%;
-    max-width: 1050px;
+    width: 100vw;
+    max-width: none;
     min-height: 560px;
 
-    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
     padding: 35px 12px;
 
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 0;
 
     background:
         linear-gradient(
@@ -133,7 +152,7 @@ main h2 {
     position: relative;
     z-index: 2;
 
-    width: 320px;
+    width: 500px;
     max-width: 100%;
     margin: 0 auto;
     padding: 12px;
@@ -229,7 +248,8 @@ main h2 {
 
 @media screen and (max-width: 900px) {
     .map-container {
-        max-width: 100%;
+        width: 100vw;
+        max-width: none;
         min-height: 500px;
     }
 }
@@ -259,11 +279,11 @@ main h2 {
     }
 
     .map-container {
-        width: 100%;
-        max-width: 100%;
+        width: 100vw;
+        max-width: none;
         min-height: 440px;
         padding: 18px 8px;
-        border-radius: 16px;
+        border-radius: 0;
     }
 }
 
@@ -273,4 +293,14 @@ main h2 {
     .map-container::after {
         animation: none;
     }
+}
+
+/* =========================
+   首頁、景點介紹、城市議題頁面使用白色背景
+========================= */
+
+body.home-page,
+body.attractions-page,
+body.issues-page {
+    background: #ffffff !important;
 }
