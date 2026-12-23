@@ -4,190 +4,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>縣市隨機抽選｜台灣城市探索</title>
+    <title>縣市隨機抽選</title>
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        .roulette-container {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 20px;
-            text-align: center;
-        }
-
-        .roulette-container h1 {
-            color: #245b83;
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
-        .roulette-container .intro {
-            color: #666;
-            margin-bottom: 30px;
-        }
-
-        .roulette-box {
-            width: 100%;
-            max-width: 500px;
-            padding: 35px 20px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
-        }
-
-        .roulette-icon {
-            font-size: 55px;
-            margin-bottom: 15px;
-        }
-
-        #result {
-            min-height: 65px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #245b83;
-            font-size: 30px;
-            font-weight: bold;
-            margin: 15px 0 25px;
-        }
-
-        .roulette-btn {
-            display: block;
-            width: 100%;
-            padding: 14px;
-            margin-top: 12px;
-            border: none;
-            border-radius: 10px;
-            background: #245b83;
-            color: white;
-            font-size: 17px;
-            cursor: pointer;
-            text-decoration: none;
-            box-sizing: border-box;
-            transition: 0.2s;
-        }
-
-        .roulette-btn:hover {
-            background: #174467;
-        }
-
-        .roulette-btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-
-        .back-btn {
-            background: #777;
-        }
-
-        .back-btn:hover {
-            background: #555;
-        }
-
-        @media (max-width: 600px) {
-            .roulette-container h1 {
-                font-size: 27px;
-            }
-
-            #result {
-                font-size: 26px;
-            }
-        }
-    </style>
 </head>
 
-<body>
+<body class="home-page">
 
-    <div class="roulette-container">
+<header>
+    <h1>台灣城市探索</h1>
+    <p>探索台灣各地的特色景點</p>
+</header>
 
-        <h1>縣市隨機抽選</h1>
+<div class="roulette-container">
 
-        <p class="intro">還沒決定去哪裡嗎？讓我們幫你決定！</p>
+    <h1>縣市隨機抽選</h1>
 
-        <div class="roulette-box">
+    <p class="intro">
+        還沒決定去哪裡嗎？讓我們幫你決定！
+    </p>
 
-            <div class="roulette-icon">🎯</div>
+    <div class="roulette-box">
 
-            <h2>今天要探索哪個縣市？</h2>
+        <div class="roulette-icon">🎯</div>
 
-            <div id="result">準備好了嗎？</div>
+        <h2>今天要探索哪個縣市？</h2>
 
-            <button
-                id="drawButton"
-                class="roulette-btn"
-                onclick="drawCity()">
-                開始抽選
-            </button>
+        <div id="result">準備好了嗎？</div>
 
-            <a href="map.html" class="roulette-btn">
-                前往台灣地圖
-            </a>
+        <button class="roulette-btn" id="draw-btn" onclick="drawCity()">
+            開始抽選
+        </button>
 
-            <a href="index.html" class="roulette-btn back-btn">
-                返回首頁
-            </a>
+        <a href="map.html" class="roulette-btn">
+            前往台灣地圖
+        </a>
 
-        </div>
+        <a href="index.html" class="roulette-btn back-btn">
+            返回首頁
+        </a>
 
     </div>
 
-    <script>
-        const cities = [
-            "台北市", "新北市", "基隆市",
-            "桃園市", "新竹市", "新竹縣",
-            "苗栗縣", "台中市", "彰化縣",
-            "南投縣", "雲林縣", "嘉義市",
-            "嘉義縣", "台南市", "高雄市",
-            "屏東縣", "宜蘭縣", "花蓮縣",
-            "台東縣", "澎湖縣", "金門縣",
-            "連江縣"
-        ];
+</div>
 
-        function drawCity() {
+<script>
+const cities = [
+    "台北市", "新北市", "基隆市", "桃園市",
+    "新竹市", "新竹縣", "苗栗縣", "台中市",
+    "彰化縣", "南投縣", "雲林縣", "嘉義市",
+    "嘉義縣", "台南市", "高雄市", "屏東縣",
+    "宜蘭縣", "花蓮縣", "台東縣", "澎湖縣",
+    "金門縣", "連江縣"
+];
 
-            const result = document.getElementById("result");
-            const button = document.getElementById("drawButton");
+let isDrawing = false;
 
-            button.disabled = true;
-            button.textContent = "抽選中...";
+function drawCity() {
 
-            let count = 0;
+    if (isDrawing) return;
 
-            const animation = setInterval(() => {
+    isDrawing = true;
 
-                const randomCity =
-                    cities[Math.floor(Math.random() * cities.length)];
+    const result = document.getElementById("result");
+    const button = document.getElementById("draw-btn");
 
-                result.textContent = randomCity;
+    button.disabled = true;
 
-                count++;
+    let count = 0;
 
-                if (count >= 15) {
+    const timer = setInterval(() => {
 
-                    clearInterval(animation);
+        const randomCity =
+            cities[Math.floor(Math.random() * cities.length)];
 
-                    const finalCity =
-                        cities[Math.floor(Math.random() * cities.length)];
+        result.textContent = randomCity;
 
-                    result.textContent = "🎉 " + finalCity;
+        count++;
 
-                    button.textContent = "即將前往" + finalCity + "...";
+        if (count >= 15) {
 
-                    setTimeout(() => {
+            clearInterval(timer);
 
-                        window.location.href =
-                            "attractions.html?city=" +
-                            encodeURIComponent(finalCity);
+            const finalCity =
+                cities[Math.floor(Math.random() * cities.length)];
 
-                    }, 1200);
-                }
+            result.textContent = "🎉 " + finalCity;
 
-            }, 100);
+            button.textContent = "即將前往...";
+
+            setTimeout(() => {
+                window.location.href =
+                    "attractions.html?city=" +
+                    encodeURIComponent(finalCity);
+            }, 1200);
         }
-    </script>
+
+    }, 100);
+}
+</script>
 
 </body>
 </html>

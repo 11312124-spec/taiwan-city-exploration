@@ -56,6 +56,109 @@ main h2 {
 }
 
 /* =========================
+   隨機抽選首頁
+========================= */
+
+.roulette-container {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.roulette-container h1 {
+    color: #245b83;
+    font-size: 40px;
+    margin: 0 0 12px;
+}
+
+.roulette-container .intro {
+    color: #666;
+    font-size: 18px;
+    margin: 0 0 30px;
+}
+
+.roulette-box {
+    width: 100%;
+    max-width: 680px;
+
+    padding: 45px;
+
+    background: white;
+    border-radius: 20px;
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+.roulette-icon {
+    font-size: 72px;
+    margin-bottom: 15px;
+}
+
+.roulette-box h2 {
+    color: #245b83;
+    font-size: 27px;
+    margin: 0 0 15px;
+}
+
+#result {
+    min-height: 85px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #245b83;
+    font-size: 38px;
+    font-weight: bold;
+
+    margin: 15px 0 25px;
+}
+
+.roulette-btn {
+    display: block;
+    width: 100%;
+
+    padding: 17px;
+    margin-top: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #245b83;
+    color: white;
+
+    font-size: 19px;
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.roulette-btn:hover {
+    background: #174467;
+    transform: translateY(-2px);
+}
+
+.roulette-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.back-btn {
+    background: #777;
+}
+
+.back-btn:hover {
+    background: #555;
+}
+
+/* =========================
    台灣地圖周圍海洋
 ========================= */
 
@@ -176,15 +279,11 @@ main h2 {
 
 .attraction-list {
     display: grid;
-
-    /* 兩張卡片平均分配 */
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 24px;
 
-    /* 原本 760px，改成 1000px */
     max-width: 1000px;
-
     width: 100%;
     margin: 25px auto 0;
 }
@@ -206,19 +305,12 @@ main h2 {
     box-shadow: 0 7px 18px rgba(0, 0, 0, 0.13);
 }
 
-/* 景點圖片 */
-
 .attraction-card img {
     display: block;
     width: 100%;
-
-    /* 使用 !important 覆蓋 HTML 內的 190px */
     height: 230px !important;
-
     object-fit: cover;
 }
-
-/* 景點文字區域 */
 
 .card-content {
     padding: 20px;
@@ -372,6 +464,47 @@ main h2 {
     main h2 {
         font-size: 21px;
     }
+
+    /* 隨機抽選首頁 */
+
+    .roulette-container {
+        min-height: 80vh;
+        padding: 30px 15px;
+    }
+
+    .roulette-container h1 {
+        font-size: 30px;
+    }
+
+    .roulette-container .intro {
+        font-size: 15px;
+        margin-bottom: 22px;
+    }
+
+    .roulette-box {
+        max-width: 500px;
+        padding: 28px 20px;
+    }
+
+    .roulette-icon {
+        font-size: 58px;
+    }
+
+    .roulette-box h2 {
+        font-size: 21px;
+    }
+
+    #result {
+        font-size: 28px;
+        min-height: 65px;
+    }
+
+    .roulette-btn {
+        font-size: 17px;
+        padding: 14px;
+    }
+
+    /* 景點卡片 */
 
     .attraction-list {
         grid-template-columns: 1fr;
