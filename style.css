@@ -52,12 +52,11 @@ main {
 main h2 {
     color: #245b83;
     margin-bottom: 16px;
-    font-size: 19px;
+    font-size: 23px;
 }
 
 /* =========================
    台灣地圖周圍海洋
-   延伸至瀏覽器左右兩側
 ========================= */
 
 .map-container {
@@ -91,6 +90,7 @@ main h2 {
 }
 
 /* 第一層：海面波浪 */
+
 .map-container::before {
     content: "";
     position: absolute;
@@ -107,6 +107,7 @@ main h2 {
 }
 
 /* 第二層：淡白色海浪 */
+
 .map-container::after {
     content: "";
     position: absolute;
@@ -122,7 +123,6 @@ main h2 {
     animation: seaWaveTwo 17s linear infinite;
 }
 
-/* 海浪第一層移動 */
 @keyframes seaWaveOne {
     from {
         background-position: 0 0;
@@ -133,7 +133,6 @@ main h2 {
     }
 }
 
-/* 海浪第二層反方向移動 */
 @keyframes seaWaveTwo {
     from {
         background-position: 260px 0;
@@ -177,67 +176,146 @@ main h2 {
 
 .attraction-list {
     display: grid;
+
+    /* 兩張卡片平均分配 */
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    max-width: 760px;
-    margin: 18px auto 0;
+
+    gap: 24px;
+
+    /* 原本 760px，改成 1000px */
+    max-width: 1000px;
+
+    width: 100%;
+    margin: 25px auto 0;
 }
 
 .attraction-card {
     background: white;
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+
     text-align: left;
+
+    transition: transform 0.2s, box-shadow 0.2s;
 }
+
+.attraction-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.13);
+}
+
+/* 景點圖片 */
 
 .attraction-card img {
     display: block;
     width: 100%;
-    height: 160px;
+
+    /* 使用 !important 覆蓋 HTML 內的 190px */
+    height: 230px !important;
+
     object-fit: cover;
 }
 
+/* 景點文字區域 */
+
 .card-content {
-    padding: 14px;
+    padding: 20px;
 }
 
 .card-content h3 {
     color: #245b83;
     margin-top: 0;
-    font-size: 17px;
+    margin-bottom: 12px;
+    font-size: 21px;
 }
 
 .card-content p {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.85;
+    margin-bottom: 14px;
+}
+
+/* Google 搜尋按鈕 */
+
+.google-link {
+    display: inline-block;
+
+    background: #245b83;
+    color: white;
+
+    font-size: 15px;
+    padding: 10px 15px;
+
+    border-radius: 7px;
+    text-decoration: none;
+
+    margin-top: 8px;
+
+    transition: 0.2s;
 }
 
 /* Google 地圖連結 */
-.google-link {
+
+.map-link {
     display: inline-block;
-    background: #245b83;
+
+    margin-top: 8px;
+    padding: 10px 15px;
+
+    background: #26845b;
     color: white;
-    font-size: 13px;
-    padding: 8px 13px;
+
     border-radius: 7px;
     text-decoration: none;
-    margin-top: 6px;
+
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+.google-link:hover {
+    background: #174365;
+}
+
+.map-link:hover {
+    background: #176443;
+}
+
+/* 沒有圖片時 */
+
+.no-image {
+    height: 200px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #e5edf2;
+    color: #245b83;
+
+    font-size: 22px;
+    font-weight: bold;
 }
 
 /* 返回按鈕 */
+
 .back-button {
     display: inline-block;
-    margin-top: 20px;
-    padding: 9px 17px;
+
+    margin-top: 25px;
+    padding: 11px 20px;
+
     background: #245b83;
     color: white;
+
     border-radius: 7px;
     text-decoration: none;
-    font-size: 13px;
+
+    font-size: 15px;
 }
 
-.google-link:hover,
 .back-button:hover {
     background: #174365;
 }
@@ -247,10 +325,32 @@ main h2 {
 ========================= */
 
 @media screen and (max-width: 900px) {
+
     .map-container {
         width: 100vw;
         max-width: none;
         min-height: 500px;
+    }
+
+    .attraction-list {
+        max-width: 760px;
+        gap: 18px;
+    }
+
+    .attraction-card img {
+        height: 200px !important;
+    }
+
+    .card-content {
+        padding: 16px;
+    }
+
+    .card-content h3 {
+        font-size: 19px;
+    }
+
+    .card-content p {
+        font-size: 15px;
     }
 }
 
@@ -259,6 +359,7 @@ main h2 {
 ========================= */
 
 @media screen and (max-width: 768px) {
+
     header h1 {
         font-size: 21px;
     }
@@ -268,14 +369,37 @@ main h2 {
         padding: 10px;
     }
 
+    main h2 {
+        font-size: 21px;
+    }
+
     .attraction-list {
         grid-template-columns: 1fr;
-        max-width: 400px;
-        gap: 14px;
+        max-width: 480px;
+        gap: 18px;
     }
 
     .attraction-card img {
-        height: 180px;
+        height: 210px !important;
+    }
+
+    .card-content {
+        padding: 17px;
+    }
+
+    .card-content h3 {
+        font-size: 19px;
+    }
+
+    .card-content p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .google-link,
+    .map-link {
+        font-size: 14px;
+        padding: 9px 12px;
     }
 
     .map-container {
@@ -287,8 +411,12 @@ main h2 {
     }
 }
 
-/* 減少動態效果設定 */
+/* =========================
+   減少動態效果設定
+========================= */
+
 @media (prefers-reduced-motion: reduce) {
+
     .map-container::before,
     .map-container::after {
         animation: none;
@@ -296,7 +424,7 @@ main h2 {
 }
 
 /* =========================
-   首頁、景點介紹、城市議題頁面使用白色背景
+   指定頁面白色背景
 ========================= */
 
 body.home-page,
