@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -29,6 +29,7 @@
             border-radius: 8px;
             font-size: 15px;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .header-link:hover {
@@ -52,14 +53,25 @@
             background: #ad6d1d;
         }
 
-        @media (max-width: 600px) {
+        .explore-link {
+            background: #d94b55;
+        }
+
+        .explore-link:hover {
+            background: #b8323d;
+        }
+
+        @media (max-width: 800px) {
             .map-header {
-                padding-top: 75px;
+                padding-top: 85px;
             }
 
             .header-buttons {
                 top: 12px;
                 right: 12px;
+                left: 12px;
+                justify-content: center;
+                flex-wrap: wrap;
                 gap: 6px;
             }
 
@@ -87,6 +99,10 @@
 
             <a href="air-quality.html" class="header-link air-link">
                 全台空氣品質
+            </a>
+
+            <a href="explore.html" class="header-link explore-link">
+                景點探索
             </a>
 
         </div>
