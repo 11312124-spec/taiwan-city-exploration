@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -354,32 +354,83 @@ function saveFavorites(favorites) {
 // 從原本 attractions.html 讀取 44 個景點
 async function loadPlaces() {
     try {
-        const response = await fetch("attractions.html");
+        const response = await fetch("./attractions.html");
 
         if (!response.ok) {
-            throw new Error("無法讀取景點資料");
+            throw new Error("無法讀取景點資料，HTTP 狀態：" + response.status);
         }
 
         const html = await response.text();
 
-        const startText = "const cityAttractions = ";
+        // 找出景點資料的開頭
+        const startText = "const cityAttractions";
         const start = html.indexOf(startText);
 
         if (start === -1) {
-            throw new Error("找不到景點資料");
+            throw new Error("找不到 cityAttractions 景點資料");
         }
 
-        const objectStart = start + startText.length;
-        const objectEnd = html.indexOf("\n};", objectStart);
+        // 找出等號後面的資料物件
+        const equalPosition = html.indexOf("=", start);
+
+        if (equalPosition === -1) {
+            throw new Error("找不到景點資料的等號");
+        }
+
+        const objectStart = html.indexOf("{", equalPosition);
+
+        if (objectStart === -1) {
+            throw new Error("找不到景點資料的開頭");
+        }
+
+        // 使用大括號配對，避免受到結尾縮排影響
+        let depth = 0;
+        let objectEnd = -1;
+        let inString = false;
+        let stringChar = "";
+        let escaped = false;
+
+        for (let i = objectStart; i < html.length; i++) {
+            const char = html[i];
+
+            if (inString) {
+                if (escaped) {
+                    escaped = false;
+                } else if (char === "\\") {
+                    escaped = true;
+                } else if (char === stringChar) {
+                    inString = false;
+                }
+                continue;
+            }
+
+            if (char === '"' || char === "'" || char === "`") {
+                inString = true;
+                stringChar = char;
+                continue;
+            }
+
+            if (char === "{") {
+                depth++;
+            } else if (char === "}") {
+                depth--;
+
+                if (depth === 0) {
+                    objectEnd = i;
+                    break;
+                }
+            }
+        }
 
         if (objectEnd === -1) {
-            throw new Error("景點資料格式錯誤");
+            throw new Error("景點資料的大括號配對失敗");
         }
 
+        // 取得完整景點資料
         const objectText = html.substring(objectStart, objectEnd + 1);
 
         const cityAttractions = new Function(
-            objectText + "; return cityAttractions;"
+            "return (" + objectText + ");"
         )();
 
         allPlaces = [];
@@ -387,7 +438,7 @@ async function loadPlaces() {
         Object.entries(cityAttractions).forEach(([city, places]) => {
             places.forEach(place => {
                 allPlaces.push({
-                    city,
+                    city: city,
                     name: place.name,
                     description: place.description,
                     image: place.image || "",
@@ -399,10 +450,10 @@ async function loadPlaces() {
         renderPlaces();
 
     } catch (error) {
-        document.getElementById("attraction-grid").innerHTML =
-            '<p class="empty-message">景點資料載入失敗，請確認已將網站上傳至 GitHub Pages，並確認 attractions.html 存在。</p>';
+        console.error("景點資料載入錯誤：", error);
 
-        console.error(error);
+        document.getElementById("attraction-grid").innerHTML =
+            '<p class="empty-message">景點資料載入失敗，請確認 attractions.html 的景點資料格式。</p>';
     }
 }
 
@@ -525,4 +576,3 @@ loadPlaces();
 
 </body>
 </html>
-```
