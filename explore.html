@@ -1,0 +1,528 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>景點探索｜台灣城市探索</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #ffffff !important;
+        }
+
+        .explore-container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 18px;
+        }
+
+        .explore-title {
+            color: #245b83;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .explore-subtitle {
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .category-btn {
+            padding: 10px 19px;
+            border: 1px solid #d5d5d5;
+            border-radius: 25px;
+            background: white;
+            color: #555;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .category-btn:hover {
+            border-color: #245b83;
+            color: #245b83;
+        }
+
+        .category-btn.active {
+            background: #245b83;
+            color: white;
+            border-color: #245b83;
+        }
+
+        .list-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 22px;
+            margin-bottom: 20px;
+        }
+
+        .list-heading h2 {
+            color: #333;
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .favorite-toggle {
+            border: none;
+            background: #e94b55;
+            color: white;
+            border-radius: 25px;
+            padding: 10px 18px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .favorite-toggle:hover {
+            background: #c93640;
+        }
+
+        .attraction-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .place-card {
+            overflow: hidden;
+            border-radius: 17px;
+            background: white;
+            box-shadow: 0 3px 13px rgba(0,0,0,0.10);
+            transition: 0.25s;
+        }
+
+        .place-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.14);
+        }
+
+        .place-image {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            background: #e5edf2;
+        }
+
+        .place-no-image {
+            height: 230px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e5edf2;
+            color: #245b83;
+            font-size: 20px;
+        }
+
+        .place-content {
+            padding: 18px;
+        }
+
+        .place-city {
+            display: inline-block;
+            color: #26845b;
+            background: #eaf5ef;
+            border-radius: 15px;
+            padding: 5px 11px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .place-content h3 {
+            color: #245b83;
+            font-size: 21px;
+            margin: 0 0 10px;
+        }
+
+        .place-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .place-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .map-button {
+            display: inline-block;
+            padding: 9px 14px;
+            background: #26845b;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .map-button:hover {
+            background: #176443;
+        }
+
+        .favorite-btn {
+            border: 1px solid #e94b55;
+            color: #e94b55;
+            background: white;
+            border-radius: 20px;
+            padding: 8px 13px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .favorite-btn.saved {
+            background: #e94b55;
+            color: white;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 55px 15px;
+            color: #888;
+            font-size: 17px;
+        }
+
+        .back-home {
+            display: block;
+            width: fit-content;
+            margin: 35px auto 10px;
+            padding: 11px 22px;
+            background: #245b83;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-home:hover {
+            background: #174467;
+        }
+
+        @media (max-width: 700px) {
+            .explore-container {
+                margin: 15px auto;
+                padding: 15px;
+            }
+
+            .explore-title {
+                font-size: 25px;
+            }
+
+            .attraction-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .place-image,
+            .place-no-image {
+                height: 200px;
+            }
+
+            .list-heading {
+                align-items: flex-start;
+            }
+
+            .category-btn {
+                padding: 9px 13px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="map.html" class="header-return-link">返回地圖</a>
+    <h1>台灣景點探索</h1>
+    <p>探索台灣各地特色景點，收藏喜歡的旅遊目的地</p>
+</header>
+
+<main class="explore-container">
+
+    <h1 class="explore-title">台灣景點探索</h1>
+    <p class="explore-subtitle">探索台灣各地特色景點</p>
+
+    <div class="category-list">
+        <button class="category-btn active" data-category="全部景點">全部景點</button>
+        <button class="category-btn" data-category="自然景觀">自然景觀</button>
+        <button class="category-btn" data-category="歷史古蹟">歷史古蹟</button>
+        <button class="category-btn" data-category="文化體驗">文化體驗</button>
+        <button class="category-btn" data-category="美食商圈">美食商圈</button>
+    </div>
+
+    <div class="list-heading">
+        <h2 id="list-title">景點列表</h2>
+        <button class="favorite-toggle" id="favorite-toggle">
+            ♡ 顯示珍藏
+        </button>
+    </div>
+
+    <div class="attraction-grid" id="attraction-grid">
+        <p class="empty-message">正在載入景點資料...</p>
+    </div>
+
+    <a href="map.html" class="back-home">返回台灣地圖</a>
+
+</main>
+
+<script>
+const categoryMap = {
+    "太魯閣國家公園": "自然景觀",
+    "十分瀑布": "自然景觀",
+    "和平島地質公園": "自然景觀",
+    "石門水庫": "自然景觀",
+    "南寮漁港": "自然景觀",
+    "高美濕地": "自然景觀",
+    "日月潭": "自然景觀",
+    "清境農場": "自然景觀",
+    "阿里山國家森林遊樂區": "自然景觀",
+    "蓮池潭": "自然景觀",
+    "墾丁國家公園": "自然景觀",
+    "礁溪溫泉公園": "自然景觀",
+    "七星潭": "自然景觀",
+    "三仙台": "自然景觀",
+    "雙心石滬": "自然景觀",
+    "澎湖跨海大橋": "自然景觀",
+
+    "台北101": "文化體驗",
+    "國立故宮博物院": "文化體驗",
+    "彩虹眷村": "文化體驗",
+    "檜意森活村": "文化體驗",
+    "奇美博物館": "文化體驗",
+    "駁二藝術特區": "文化體驗",
+    "國立海洋生物博物館": "文化體驗",
+    "幾米公園": "文化體驗",
+    "勝興車站": "文化體驗",
+
+    "龍騰斷橋": "歷史古蹟",
+    "八卦山大佛風景區": "歷史古蹟",
+    "北港朝天宮": "歷史古蹟",
+    "安平古堡": "歷史古蹟",
+    "莒光樓": "歷史古蹟",
+    "翟山坑道": "歷史古蹟",
+    "北海坑道": "歷史古蹟",
+
+    "九份老街": "美食商圈",
+    "基隆廟口夜市": "美食商圈",
+    "大溪老街": "美食商圈",
+    "新竹城隍廟": "美食商圈",
+    "內灣老街": "美食商圈",
+    "北埔老街": "美食商圈",
+    "鹿港老街": "美食商圈",
+    "劍湖山世界": "文化體驗",
+    "文化路夜市": "美食商圈",
+    "奮起湖老街": "美食商圈",
+    "芹壁聚落": "文化體驗",
+    "伯朗大道": "自然景觀"
+};
+
+const FAVORITE_KEY = "taiwanExploreFavorites";
+
+let allPlaces = [];
+let selectedCategory = "全部景點";
+let showFavorites = false;
+
+function getFavorites() {
+    try {
+        return JSON.parse(localStorage.getItem(FAVORITE_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveFavorites(favorites) {
+    localStorage.setItem(FAVORITE_KEY, JSON.stringify(favorites));
+}
+
+// 從原本 attractions.html 讀取 44 個景點
+async function loadPlaces() {
+    try {
+        const response = await fetch("attractions.html");
+
+        if (!response.ok) {
+            throw new Error("無法讀取景點資料");
+        }
+
+        const html = await response.text();
+
+        const startText = "const cityAttractions = ";
+        const start = html.indexOf(startText);
+
+        if (start === -1) {
+            throw new Error("找不到景點資料");
+        }
+
+        const objectStart = start + startText.length;
+        const objectEnd = html.indexOf("\n};", objectStart);
+
+        if (objectEnd === -1) {
+            throw new Error("景點資料格式錯誤");
+        }
+
+        const objectText = html.substring(objectStart, objectEnd + 1);
+
+        const cityAttractions = new Function(
+            objectText + "; return cityAttractions;"
+        )();
+
+        allPlaces = [];
+
+        Object.entries(cityAttractions).forEach(([city, places]) => {
+            places.forEach(place => {
+                allPlaces.push({
+                    city,
+                    name: place.name,
+                    description: place.description,
+                    image: place.image || "",
+                    category: categoryMap[place.name] || "文化體驗"
+                });
+            });
+        });
+
+        renderPlaces();
+
+    } catch (error) {
+        document.getElementById("attraction-grid").innerHTML =
+            '<p class="empty-message">景點資料載入失敗，請確認已將網站上傳至 GitHub Pages，並確認 attractions.html 存在。</p>';
+
+        console.error(error);
+    }
+}
+
+// 顯示景點
+function renderPlaces() {
+    const grid = document.getElementById("attraction-grid");
+    const title = document.getElementById("list-title");
+    const favorites = getFavorites();
+
+    let places = allPlaces;
+
+    if (selectedCategory !== "全部景點") {
+        places = places.filter(place =>
+            place.category === selectedCategory
+        );
+    }
+
+    if (showFavorites) {
+        places = places.filter(place =>
+            favorites.includes(place.city + "|" + place.name)
+        );
+    }
+
+    title.textContent = showFavorites ? "我的珍藏" : "景點列表";
+
+    if (places.length === 0) {
+        grid.innerHTML = '<p class="empty-message">目前沒有符合條件的景點。</p>';
+        return;
+    }
+
+    grid.innerHTML = "";
+
+    places.forEach(place => {
+        const key = place.city + "|" + place.name;
+        const saved = favorites.includes(key);
+
+        const mapUrl =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(place.city + " " + place.name);
+
+        const card = document.createElement("section");
+        card.className = "place-card";
+
+        const image = place.image
+            ? `<img class="place-image" src="${place.image}" alt="${place.name}" loading="lazy">`
+            : `<div class="place-no-image">${place.name}</div>`;
+
+        card.innerHTML = `
+            ${image}
+
+            <div class="place-content">
+                <span class="place-city">${place.city}｜${place.category}</span>
+
+                <h3>${place.name}</h3>
+
+                <p class="place-description">${place.description}</p>
+
+                <div class="place-actions">
+                    <a class="map-button"
+                       href="${mapUrl}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        查看 Google Maps
+                    </a>
+
+                    <button class="favorite-btn ${saved ? "saved" : ""}">
+                        ${saved ? "♥ 已珍藏" : "♡ 加入珍藏"}
+                    </button>
+                </div>
+            </div>
+        `;
+
+        card.querySelector(".favorite-btn").addEventListener("click", () => {
+            toggleFavorite(key);
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+// 加入或取消珍藏
+function toggleFavorite(key) {
+    let favorites = getFavorites();
+
+    if (favorites.includes(key)) {
+        favorites = favorites.filter(item => item !== key);
+    } else {
+        favorites.push(key);
+    }
+
+    saveFavorites(favorites);
+    renderPlaces();
+}
+
+// 分類按鈕
+document.querySelectorAll(".category-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".category-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        selectedCategory = button.dataset.category;
+
+        renderPlaces();
+    });
+});
+
+// 顯示珍藏
+document.getElementById("favorite-toggle").addEventListener("click", function() {
+    showFavorites = !showFavorites;
+
+    this.textContent = showFavorites ? "♥ 顯示全部" : "♡ 顯示珍藏";
+
+    renderPlaces();
+});
+
+loadPlaces();
+</script>
+
+</body>
+</html>
+```
