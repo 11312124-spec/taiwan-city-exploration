@@ -278,9 +278,8 @@
 </main>
 
 <script>
-    // 環境部公開提供的 AQI JSON 資料
-    const apiUrl =
-        "https://data.moenv.gov.tw/api/v2/aqx_p_432?api_key=af57253c-e838-46da-a1f5-12b43afd75f3&format=JSON&limit=1000&sort=ImportDate+desc";
+    // Cloudflare Worker 空氣品質資料網址
+    const apiUrl = "https://polished-snow-ddec.11312124.workers.dev";
 
     // 台灣 22 個縣市
     const cities = [
@@ -294,9 +293,40 @@
         "連江縣"
     ];
 
-    // 統一台、臺的寫法，方便比對資料
+    // 統一台、臺的寫法
     function normalizeCity(name) {
         return String(name || "").replaceAll("台", "臺").trim();
+    }
+
+    // 避免 API 回傳文字直接插入 HTML
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[char];
+        });
+    }
+
+    // 判斷 AQI 是否為有效數字
+    function getValidNumber(value) {
+        if (
+            value === null ||
+            value === undefined ||
+            String(value).trim() === "" ||
+            String(value).trim() === "-"
+        ) {
+            return null;
+        }
+
+        const number = Number(value);
+
+        return Number.isFinite(number) ? number : null;
     }
 
     // AQI 等級
@@ -305,18 +335,23 @@
             if (status.includes("良好")) {
                 return ["good", "良好"];
             }
+
             if (status.includes("普通")) {
                 return ["moderate", "普通"];
             }
+
             if (status.includes("敏感")) {
                 return ["unhealthy-sensitive", "對敏感族群不健康"];
             }
+
             if (status.includes("非常不健康")) {
                 return ["very-unhealthy", "非常不健康"];
             }
+
             if (status.includes("危害")) {
                 return ["hazardous", "危害"];
             }
+
             if (status.includes("不健康")) {
                 return ["unhealthy", "不健康"];
             }
@@ -327,6 +362,7 @@
         if (aqi <= 150) return ["unhealthy-sensitive", "對敏感族群不健康"];
         if (aqi <= 200) return ["unhealthy", "不健康"];
         if (aqi <= 300) return ["very-unhealthy", "非常不健康"];
+
         return ["hazardous", "危害"];
     }
 
@@ -335,7 +371,7 @@
         if (!station) {
             return `
                 <div class="air-card no-data">
-                    <h3>${city}</h3>
+                    <h3>${escapeHTML(city)}</h3>
                     <div class="aqi-number">--</div>
                     <span class="status">暫無資料</span>
                     <div class="station">目前沒有有效監測資料</div>
@@ -351,28 +387,35 @@
             `;
         }
 
-        const aqi = Number(station.aqi);
-        const validAQI = Number.isFinite(aqi);
-        const [levelClass, levelName] = validAQI
-            ? getLevel(aqi, station.status)
-            : ["no-data", "暫無資料"];
+        const aqi = getValidNumber(station.aqi);
 
-        const pm25 = station["pm2.5"];
-        const pm25Text =
-            pm25 !== undefined && pm25 !== "" && pm25 !== "-"
-                ? pm25 + " μg/m³"
-                : "--";
+        if (aqi === null) {
+            return createCard(city, null);
+        }
+
+        const [levelClass, levelName] = getLevel(
+            aqi,
+            String(station.status || "")
+        );
+
+        const pm25 = getValidNumber(station["pm2.5"]);
+
+        const pm25Text = pm25 !== null
+            ? escapeHTML(pm25) + " μg/m³"
+            : "--";
 
         return `
             <div class="air-card ${levelClass}">
-                <h3>${city}</h3>
+                <h3>${escapeHTML(city)}</h3>
+
                 <div class="aqi-number">
-                    ${validAQI ? aqi : "--"}
+                    ${aqi}
                 </div>
+
                 <span class="status">${levelName}</span>
 
                 <div class="station">
-                    代表測站：${station.sitename || "--"}
+                    代表測站：${escapeHTML(station.sitename || "--")}
                 </div>
 
                 <div class="detail">
@@ -382,7 +425,7 @@
 
                 <div class="detail">
                     <span>更新時間</span>
-                    <strong>${station.publishtime || "--"}</strong>
+                    <strong>${escapeHTML(station.publishtime || "--")}</strong>
                 </div>
             </div>
         `;
@@ -405,12 +448,21 @@
             });
 
             if (!response.ok) {
-                throw new Error("資料連線失敗");
+                throw new Error("資料連線失敗，HTTP 狀態碼：" + response.status);
             }
 
-            const data = await response.json();
+            const result = await response.json();
 
-            if (!Array.isArray(data) || data.length === 0) {
+            // 支援 Worker 回傳陣列或 records 物件
+            const data = Array.isArray(result)
+                ? result
+                : Array.isArray(result.records)
+                    ? result.records
+                    : Array.isArray(result.data)
+                        ? result.data
+                        : null;
+
+            if (!data || data.length === 0) {
                 throw new Error("目前沒有取得有效資料");
             }
 
@@ -419,13 +471,13 @@
 
             data.forEach(station => {
                 const city = normalizeCity(station.county);
-                const aqi = Number(station.aqi);
+                const aqi = getValidNumber(station.aqi);
 
-                if (!city || !Number.isFinite(aqi)) return;
+                if (!city || aqi === null) return;
 
                 if (
                     !cityStations[city] ||
-                    aqi > Number(cityStations[city].aqi)
+                    aqi > getValidNumber(cityStations[city].aqi)
                 ) {
                     cityStations[city] = station;
                 }
@@ -436,14 +488,21 @@
                 const stationA = cityStations[normalizeCity(a)];
                 const stationB = cityStations[normalizeCity(b)];
 
-                const aqiA = stationA ? Number(stationA.aqi) : -1;
-                const aqiB = stationB ? Number(stationB.aqi) : -1;
+                const aqiA = stationA
+                    ? getValidNumber(stationA.aqi)
+                    : -1;
+
+                const aqiB = stationB
+                    ? getValidNumber(stationB.aqi)
+                    : -1;
 
                 return aqiB - aqiA;
             });
 
+            // 顯示 22 個縣市
             grid.innerHTML = sortedCities.map(city => {
                 const station = cityStations[normalizeCity(city)];
+
                 return createCard(city, station);
             }).join("");
 
@@ -461,8 +520,10 @@
 
         } catch (err) {
             loading.style.display = "none";
+
             error.textContent =
                 "目前無法取得空氣品質資料，請稍後再試。";
+
             console.error("空氣品質資料錯誤：", err);
         }
     }
@@ -472,6 +533,7 @@
 
     // 每小時自動更新一次
     setInterval(loadAirQuality, 60 * 60 * 1000);
+
 </script>
 
 </body>
